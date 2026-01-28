@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        thead {
+            background-color: #4CAF50;
+            color: white;
+        }
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #45a049;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .id {
+            width: 50px;
+            text-align: center;
+        }
+        .price {
+            width: 80px;
+            text-align: right;
+        }
+        .category {
+            width: 100px;
+        }
+        img {
+            max-width: 60px;
+            height: auto;
+            border-radius: 4px;
+        }
+    </style>
+    <!-- Load dữ liệu sản phẩm -->
+    <script src="Products.js"></script>
+</head>
+<body>
+    <h1>📦 Products Catalog</h1>
+    <table id="productsTable">
+        <thead>
+            <tr>
+                <th class="id">ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th class="category">Category</th>
+                <th class="price">Price</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <script>
+        // Hiển thị sản phẩm ra bảng
+        const tableBody = document.getElementById('tableBody');
+        
+        // Duyệt mảng products (được khai báo trong Products.js)
+        products.forEach(product => {
+            const row = document.createElement('tr');
+            
+            // Lấy URL ảnh gốc. Nếu mảng rỗng thì để null
+            let imageUrl = product.images && product.images.length > 0 ? product.images[0] : null;
+            
+            // Xử lý logic hiển thị ảnh:
+            // 1. Nếu có ảnh gốc -> dùng ảnh gốc
+            // 2. Nếu không có ảnh -> dùng placeholder ngay lập tức
+            if (!imageUrl) {
+                imageUrl = 'https://placehold.co/150x100?text=' + encodeURIComponent(product.title.substring(0, 10));
+            }
+
+            // Tạo link placeholder dự phòng cho sự kiện onerror
+            const fallbackUrl = 'https://placehold.co/150x100?text=' + encodeURIComponent(product.title.substring(0, 10));
+            
+            row.innerHTML = `
+                <td class="id">${product.id}</td>
+                <td><strong>${product.title}</strong></td>
+                <td>${product.description.substring(0, 50)}...</td>
+                <td class="category">${product.category.name}</td>
+                <td class="price">$${product.price}</td>
+                <td>
+                    <img 
+                        src="${imageUrl}" 
+                        alt="${product.title}" 
+                        style="cursor: pointer;" 
+                        onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                    >
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        console.log('Total Products:', products.length);
+    </script>
+</body>
+</html>
